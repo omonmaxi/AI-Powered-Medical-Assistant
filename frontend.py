@@ -3,7 +3,7 @@ import requests
 import streamlit as st
 
 st.set_page_config(page_title='AI Medical Assistant', page_icon='🩺', layout='centered')
-API_URL = st.secrets.get('API_URL', os.getenv('API_URL', 'http://localhost:8000')).rstrip('/')
+API_URL = os.getenv("API_URL", "http://localhost:8000").rstrip("/")
 st.title('🩺 AI Medical Assistant')
 st.warning('Educational information only, not medical advice. If you have emergency symptoms, seek immediate medical care.')
 
