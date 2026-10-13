@@ -1,0 +1,107 @@
+
+# To start the FastAPI server on the terminal
+uvicorn main:app --reload
+
+
+# To test FastAPI on the browser (local)
+http://localhost:8000/docs
+
+
+
+# To launch streamlit on the terminal
+streamlit run frontend.py
+
+
+# To View the saved conversations in the conversational.db, install the SQLite Viewer extension in VS Code.
+1. Open VS Code Extensions (Ctrl + Shift + X).
+2. Search for SQLite Viewer.
+3. Install it.
+4. Open data/conversations.db using the extension.
+5. Inspect the tables and their records.
+
+
+***************************** Cloud Deployments *******************
+
+# Note: you cAN TEST SQLITE MANUALLY ON THE FASTAPI BROWSER BY USING THE CONVERSATION_ID
+
+
+# We start by cloning my project in github on the cloud shell terminal
+git clone https://github.com/omonmaxi/AI-Powered-Medical-Assistant.git
+
+# When prompted:
+Username for 'https://github.com':
+Enter: omonmaxi
+
+# When prompted for Password, use Github PAT :
+Password for 'https://omonmaxi@github.com':
+
+# check project directory then CD into it
+ls
+cd AI-Powered-Medical-Assistant
+
+# Verify what github branch you're inVerify:
+git branch -a
+
+# Build the Docker Image for the FasrAPI backend without using Dcker Desktop
+
+
+
+# Resource group
+
+Resource Type: Azure Resource Group	
+Resource Name: medical-ai-rg	
+Region: East US	
+
+# Azure Container Registry (ACR)		
+Resource Type: Azure Container Registry (ACR)	
+Resource Name: omonmaximedicalacr2026	
+Region: East US		
+
+# Docker Image
+Additional details
+- Azure Subscription: Azure-paid-subscription
+- ACR Login Server: omonmaximedicalacr2026.azurecr.io
+- ACR SKU: Basic
+- Docker Image Name: medical-assistant:v1
+
+# Azure Container Apps environment (ACA)
+Azure Container Apps environment: medical-ai-env 
+Azure Container Name: medical-ai-backend
+port 8000
+
+
+
+
+# To Test your FastAPI application works. A URL will be generated after creating ACA Once you find the A public HTTPS URL, add /health to the end:
+# API_URL For FASTAPI. add /health or /assess or /docs to the end:
+https://medical-ai-backend.bluepebble-82a10588.eastus.azurecontainerapps.io
+
+
+# Azure resources we've created and Purpose
+
+Resource	                     Name	                       Purpose
+Resource Group	                 medical-ai-rg	               Organizes all resources for your project
+Azure Container Registry (ACR)	 omonmaximedicalacr2026	       Stores your Docker images
+Docker image	                 medical-assistant:v1	       Packages your FastAPI application and dependencies
+Container Apps Environment	     medical-ai-env	               Hosts and manages containerized applications
+Azure Container App	             medical-ai-backend	           Runs your FastAPI backend in Azure
+Managed Identity	             System-assigned	           Allows Azure to authenticate to ACR without storing registry passwords
+Log Analytics Workspace	         Azure-generated name	       Collects application and infrastructure logs
+
+
+# Build the Streamlit image without Using Docker Desktop
+# NOTE: You might need to clone your git repo again if you closed the terminal at any point
+
+az acr build \
+  --registry omonmaximedicalacr2026 \
+  --image medical-streamlit:v1 \
+  --file Dockerfile.frontend \
+  .
+
+# Docker URL generated for Streamlit
+omonmaximedicalacr2026.azurecr.io/medical-streamlit:v1
+
+# To test streamlit is working on the cloud
+API_URL=https://medical-ai-frontend.bluepebble-82a10588.eastus.azurecontainerapps.io
+##################################
+
